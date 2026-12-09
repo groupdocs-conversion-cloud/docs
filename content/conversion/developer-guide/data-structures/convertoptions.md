@@ -70,6 +70,7 @@ toc: True
 |pages|An array with set of pages to be converted
 |usePdf|Use pdf as intermediate format
 |watermarkOptions|Watermark options to be applied during conversion
+|slideShow|Converts a presentation into a single self-contained HTML slideshow with slide transitions and animations, instead of a static page. Applies only to presentation sources and is ignored for every other conversion. The page loads its two slideshow scripts from a CDN. Cannot be combined with usePdf, MHT/MHTML targets, a watermark or a zoom other than 100. Default: false
 
 ```json
 {
@@ -80,7 +81,8 @@ toc: True
   "pagesCount": 10,
   "pages": [2,4,6],
   "usePdf": false,
-  "watermarkOptions": [{options}]
+  "watermarkOptions": [{options}],
+  "slideShow": false
 }
 ```
 
@@ -473,6 +475,53 @@ toc: True
   "pages": [2,4,6],
   "usePdf": false,
   "watermarkOptions": [{options}]
+}
+```
+
+### md
+
+|Properties|Description
+|---|---|---
+|format|Convert format
+|fromPage|Start conversion from specified page number
+|pagesCount|Convert pagesCount from specified page
+|pages|An array with set of pages to be converted
+|markdownOptions|Markdown specific convert options
+|markdownOptions.exportImagesAsBase64|If true, images are embedded in the Markdown as base64 data URIs. If false, each image is returned or stored as a separate file next to the Markdown file, named `<document name>-image<N>.<type>`, for example `report-image1.png`, and the Markdown links to it by that name. Default: true
+
+```json
+{
+  "format": "md",
+  "fromPage": 1,
+  "pagesCount": 10,
+  "pages": [2,4,6],
+  "markdownOptions": {
+    "exportImagesAsBase64": false
+  }
+}
+```
+
+### dclg, dclx
+
+Options for conversion to DocLang: bare DocLang markup (dclg) or a DocLang archive with pictures (dclx). DocLang describes the document structure and text for LLM and RAG pipelines. Watermarks are not supported.
+
+|Properties|Description
+|---|---|---
+|format|Convert format
+|fromPage|Start conversion from specified page number
+|pagesCount|Convert pagesCount from specified page
+|pages|An array with set of pages to be converted
+|includeLocations|Write where each element is on its page. Default: true
+|includePageImages|Add a picture of every page to the archive. Only for dclx: requesting page pictures with dclg fails the request. Default: false
+
+```json
+{
+  "format": "dclx",
+  "fromPage": 1,
+  "pagesCount": 10,
+  "pages": [2,4,6],
+  "includeLocations": true,
+  "includePageImages": true
 }
 ```
 

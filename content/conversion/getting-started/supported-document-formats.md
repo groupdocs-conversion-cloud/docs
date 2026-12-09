@@ -50,8 +50,10 @@ GroupDocs.Conversion Cloud API supports the following document formats:
 | From | Description | Load | Save |
 | --- | --- | :---: | :---: |
 | [7Z](https://wiki.fileformat.com/specification/compression/7z/) | 7-Zip Compressed File | ✅ | ✅ |
+| AAR | Apple Archive | ✅ | ✅ |
+| ALZ | ALZip Compressed Archive | ✅ |  |
 | [BZ2](https://wiki.fileformat.com/specification/compression/bz2/) | Bzip2 Compressed File | ✅ |  |
-| [CAB](https://wiki.fileformat.com/specification/compression/cab/) | Windows Cabinet File | ✅ |  |
+| [CAB](https://wiki.fileformat.com/specification/compression/cab/) | Windows Cabinet File | ✅ | ✅ |
 | [CPIO](https://wiki.fileformat.com/specification/compression/cpio/) | CPIO Compressed File | ✅ | ✅ |
 | [GZ](https://wiki.fileformat.com/specification/compression/gz/) | Gnu Zipped Archive | ✅ |  |
 | [GZIP](https://wiki.fileformat.com/specification/compression/gzip/) | Gzip Compressed File | ✅ |  |
@@ -59,6 +61,8 @@ GroupDocs.Conversion Cloud API supports the following document formats:
 | [LZMA](https://wiki.fileformat.com/specification/compression/lzma/) | LZMA Compressed File | ✅ |  |
 | [RAR](https://wiki.fileformat.com/specification/compression/rar/) | RAR Compressed Archive | ✅ |  |
 | [TAR](https://wiki.fileformat.com/specification/compression/tar/) | Consolidated Unix File Archive | ✅ | ✅ |
+| WIM | Windows Imaging Format | ✅ |  |
+| XAR | eXtensible ARchive | ✅ | ✅ |
 | [XZ](https://wiki.fileformat.com/specification/compression/xz/) | Xz Compressed File | ✅ |  |
 | [Z](https://wiki.fileformat.com/specification/compression/z/) | Unix Compressed File | ✅ |  |
 | [ZIP](https://wiki.fileformat.com/specification/compression/zip/) | ZIP Compressed File | ✅ | ✅ |
@@ -73,6 +77,8 @@ GroupDocs.Conversion Cloud API supports the following document formats:
 ## Diagram
 | From | Description | Load | Save |
 | --- | --- | :---: | :---: |
+| DRAWIO | draw.io Diagram |  | ✅ |
+| MMD | Mermaid Diagram | ✅ |  |
 | [VDX](https://wiki.fileformat.com/specification/image/vdx/) | Visio Drawing XML File | ✅ | ✅ |
 | [VSD](https://wiki.fileformat.com/specification/image/vsd/) | Visio Drawing File | ✅ |  |
 | [VSDM](https://wiki.fileformat.com/specification/image/vsdm/) | Visio Macro-Enabled Drawing | ✅ | ✅ |
@@ -85,6 +91,12 @@ GroupDocs.Conversion Cloud API supports the following document formats:
 | [VSTX](https://wiki.fileformat.com/specification/image/vstx/) | Visio Drawing Template | ✅ | ✅ |
 | [VSX](https://wiki.fileformat.com/specification/image/vsx/) | Visio Stencil XML File | ✅ | ✅ |
 | [VTX](https://wiki.fileformat.com/specification/image/vtx/) | Visio Template XML File | ✅ | ✅ |
+
+## DocLang
+| From | Description | Load | Save |
+| --- | --- | :---: | :---: |
+| DCLG | DocLang markup (document structure and text for LLM and RAG pipelines) | ✅ | ✅ |
+| DCLX | DocLang archive with pictures | ✅ | ✅ |
 
 ## eBook
 | From | Description | Load | Save |
@@ -126,10 +138,12 @@ GroupDocs.Conversion Cloud API supports the following document formats:
 | From | Description | Load | Save |
 | --- | --- | :---: | :---: |
 | [GEOJSON](https://wiki.fileformat.com/specification/gis/geojson/) | JSON based Geographic File Format | ✅ | ✅ |
-| [GML](https://wiki.fileformat.com/specification/gis/gml/) | Geography Markup Language File Format | ✅ |  |
+| GEOJSONS | GeoJSON Text Sequences | ✅ |  |
+| [GML](https://wiki.fileformat.com/specification/gis/gml/) | Geography Markup Language File Format | ✅ | ✅ |
 | [GPX](https://wiki.fileformat.com/specification/gis/gpx/) | GPS Exchange File Format | ✅ | ✅ |
 | [KML](https://wiki.fileformat.com/specification/gis/kml/) | Keyhole Markup Language | ✅ | ✅ |
-| [OSM](https://wiki.fileformat.com/specification/gis/osm/) | OpenStreetMap File Format | ✅ |  |
+| [KMZ](https://wiki.fileformat.com/specification/gis/kmz/) | Zipped Keyhole Markup Language | ✅ |  |
+| [OSM](https://wiki.fileformat.com/specification/gis/osm/) | OpenStreetMap File Format | ✅ | ✅ |
 | [TOPOJSON](https://wiki.fileformat.com/specification/gis/topojson/) | JSON based Topology File Format | ✅ | ✅ |
 
 ## Image

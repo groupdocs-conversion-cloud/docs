@@ -14,6 +14,7 @@ keywords: ""
 |---|---
 |format|The format of input file, ("docx", for example). This field must be filled with correct input file format when using ConvertDirect method, which accept input file as binary stream, and, because of that, API can correctly handle LoadOptions.
 |layoutNames| Specify which layouts to be converted
+|layoutScope|Which drawing spaces are converted: "Both" (default), "Model" or "Layouts". Ignored when layoutNames is set. A scope that selects none of the drawing's sheets fails the request.
 |backgroundColor|A background color (for example: "Green")
 |drawType|Type of drawing, "UseDrawColor" (default) - Allows to use common color, or "UseObjectColor" - Allows to use separate color for every object
 |drawColor|A foreground/draw color (for example: "Red")
@@ -21,6 +22,7 @@ keywords: ""
 ```json
 {
     "layoutNames": ["Floor1", "Floor3"],
+    "layoutScope": "Both",
     "drawColor": "Red",
     "backgroundColor": "White"
 }
@@ -100,7 +102,7 @@ keywords: ""
 }
 ```
 
-## DiagramLoadOptions - vsd, vsdx, vss, vst, vsx, vtx, vdw, vdx, svg, vssx, vstx, vstm, vsdm, vssm
+## DiagramLoadOptions - vsd, vsdx, vss, vst, vsx, vtx, vdw, vdx, vssx, vstx, vstm, vsdm, vssm
 
 | Properties | Description
 |---|---
@@ -113,7 +115,7 @@ keywords: ""
 }
 ```
 
-## EmailLoadOptions - msg, eml, emlx, mht, ost, pst
+## EmailLoadOptions - msg, eml, emlx, mht
 
 | Properties | Description
 |---|---
@@ -132,6 +134,8 @@ keywords: ""
 |timeZoneOffset|UTC offset for message dates (e.g. "+00:00")
 |defaultFont|Default font for Email document
 |fontSubstitutes|Substitute specific fonts when converting Email document
+|mergeAttachments|When converting an EML, EMLX or MSG message to PDF, merges the message body and its attachments into one PDF with a bookmark per part. Attachments that cannot be converted to PDF are skipped. Only PDF is supported as the target format when enabled. Default: false
+|pageLayout|Page layout of the message body. Values: None (default), ScaleToPageWidth, ScaleToPageHeight. ScaleToPageWidth shrinks wide content, such as wide tables, to fit the page instead of clipping it.
 
 ```json
 {
@@ -146,7 +150,24 @@ keywords: ""
   "fieldLabels": [{
     "Field": "From",
     "Label": "Sender"
-    }]
+    }],
+  "mergeAttachments": false,
+  "pageLayout": "ScaleToPageWidth"
+}
+```
+
+## PersonalStorageLoadOptions - ost, pst
+
+| Properties | Description
+|---|---
+|format|The format of input file, ("docx", for example). This field must be filled with correct input file format when using ConvertDirect method, which accept input file as binary stream, and, because of that, API can correctly handle LoadOptions.
+|folder|Folder to be processed. Default: Inbox
+|depth|How many levels of contained documents are converted: 1 converts the messages in the folder, 2 also their attachments, and so on. 0 (the default) uses the engine default, 3. A negative value converts no contained document.
+
+```json
+{
+  "folder": "Inbox",
+  "depth": 1
 }
 ```
 
@@ -338,7 +359,7 @@ keywords: ""
 |pageNumbering|Enable or disable generation of page numbering in converted document. Default: false
 |basePath|The base path / base URL for resolving relative resources
 |encoding|The encoding to use when loading the HTML (null = determined from document)
-|skipExternalResources|If true all external resources will not be loaded
+|skipExternalResources|If true, external resources (remote URLs) referenced by the document are not loaded. Default: true in GroupDocs Cloud, false in the self-hosted service. Local files are never loaded, and remote resources only from public addresses.
 |usePdf|Use PDF engine for conversion. Default: false
 |renderingMode|Controls how HTML content is rendered. Values: Flow, AbsolutePositioning (default)
 |zoom|Specifies the zoom level as a percentage (default: 100)
@@ -356,6 +377,65 @@ keywords: ""
   "zoom": 100,
   "pageLayout": "None",
   "customCssStyle": "body { font-family: Arial; }"
+}
+```
+
+## SvgLoadOptions - svg, svgz
+
+| Properties | Description
+|---|---
+|format|The format of input file. Required for ConvertDirect scenario.
+|minimumWidth|Minimum width of the rendered image when converting to raster formats. Default: 800
+|minimumHeight|Minimum height of the rendered image when converting to raster formats. Default: 600
+|cropToContentBounds|Crop the SVG bounding box to the content bounds before conversion. Default: false
+|skipExternalResources|If true, external resources referenced by the document are not loaded. Local files are never loaded, and remote resources only from public addresses. Default: true
+
+```json
+{
+  "minimumWidth": 800,
+  "minimumHeight": 600,
+  "cropToContentBounds": false,
+  "skipExternalResources": true
+}
+```
+
+## ThreeDLoadOptions - 3ds, 3mf, amf, ase, dae, drc, fbx, gltf, jt, obj, ply, rvm, u3d, usd, usdz, vrml, x
+
+| Properties | Description
+|---|---
+|format|The format of input file. Required for ConvertDirect scenario.
+|skipExternalResources|If true, external resources referenced by the document are not loaded. Local files are never loaded, and remote resources only from public addresses. Default: true
+
+```json
+{
+  "skipExternalResources": true
+}
+```
+
+## FinanceLoadOptions - xbrl, ixbrl
+
+| Properties | Description
+|---|---
+|format|The format of input file. Required for ConvertDirect scenario.
+|skipExternalResources|If true, external resources referenced by the document are not loaded. Local files are never loaded, and remote resources only from public addresses. Default: true
+
+```json
+{
+  "skipExternalResources": true
+}
+```
+
+## DocLangLoadOptions - dclg, dclx
+
+Options for loading DocLang documents: bare DocLang markup (dclg) or a DocLang archive (dclx). Input must be DocLang 0.9. External resources a DocLang document names are never loaded.
+
+| Properties | Description
+|---|---
+|format|The format of input file. Required for ConvertDirect scenario.
+
+```json
+{
+  "format": "dclx"
 }
 ```
 
