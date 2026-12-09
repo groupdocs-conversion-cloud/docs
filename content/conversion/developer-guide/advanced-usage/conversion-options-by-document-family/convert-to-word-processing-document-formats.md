@@ -15,6 +15,15 @@ GroupDocs.Conversion Cloud REST API allows us to convert the [supported document
 
 You can convert the [supported document formats]({{< ref "conversion/developer-guide/basic-usage/get-supported-file-formats.md" >}}) to **Word Processing Document Formats** and get the output as a storage URL
 
+{{< alert style="info" >}}
+When converting **from PDF** (or from HTML with `UsePdf`), set `PdfRecognitionMode` in `ConvertOptions` explicitly:
+
+* `Textbox` keeps the original look and graphics. Each block of text becomes a framed text block, which makes the result harder to edit.
+* `Flow` restores paragraphs and tables for a more editable document. The layout may differ from the PDF, and vector graphics such as icons may be left out.
+
+If you don't set it, `Textbox` is used when `ConvertOptions` are present, and `Flow` when the request has no `ConvertOptions` at all.
+{{< /alert >}}
+
 ### Resource
 
 ```js
